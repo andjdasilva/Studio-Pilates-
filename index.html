@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elo Pilates — Fortaleça seu centro. Alinhe sua vida.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#22261F;
+    --ink-soft:#4A4F41;
+    --sage:#6B7A5E;
+    --sage-deep:#4E5A44;
+    --sage-light:#AAB89A;
+    --ochre:#C08A34;
+    --ochre-deep:#9E6E24;
+    --paper:#F0ECE3;
+    --white:#FBF9F5;
+    --line:rgba(34,38,31,0.14);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--sage-deep);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:6px;height:6px;border-radius:50%;
+    background:var(--ochre);
+    display:inline-block;
+  }
+  a:focus-visible, button:focus-visible, .btn:focus-visible{
+    outline:3px solid var(--ochre);
+    outline-offset:3px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(240,236,227,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 32px;
+    max-width:1180px;margin:0 auto;
+  }
+  .logo{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Fraunces',serif;font-weight:600;font-size:20px;
+    letter-spacing:0.01em;
+  }
+  .logo-mark{
+    width:34px;height:34px;border-radius:50%;
+    background:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .logo-mark svg{width:16px;height:16px;}
+  .nav-links{display:flex;gap:34px;font-size:15px;}
+  .nav-links a{text-decoration:none;opacity:0.82;transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{display:flex;align-items:center;gap:18px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 24px;border-radius:100px;
+    font-size:14.5px;font-weight:600;
+    text-decoration:none;border:none;cursor:pointer;
+    font-family:'Work Sans',sans-serif;
+    transition:transform .18s ease, background .18s ease;
+    min-height:44px;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-dark{background:var(--ink);color:var(--white);}
+  .btn-dark:hover{background:var(--sage-deep);}
+  .btn-ochre{background:var(--ochre);color:var(--white);}
+  .btn-ochre:hover{background:var(--ochre-deep);}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);}
+  .menu-btn{
+    display:none;background:none;border:none;cursor:pointer;
+    width:44px;height:44px;align-items:center;justify-content:center;
+    border-radius:50%;flex-shrink:0;
+  }
+  .menu-btn:hover{background:rgba(34,38,31,0.06);}
+  .menu-btn svg{width:22px;height:22px;}
+  .mobile-menu{
+    display:none;
+    flex-direction:column;
+    gap:2px;
+    padding:8px 20px 22px;
+    background:var(--paper);
+    border-top:1px solid var(--line);
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{
+    text-decoration:none;color:var(--ink);
+    font-size:16px;padding:13px 4px;
+    border-bottom:1px solid var(--line);
+  }
+  .mobile-menu a:last-of-type{border-bottom:none;}
+  .mobile-menu .btn{margin-top:14px;width:100%;}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:64px 0 40px;}
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;
+  }
+  .hero h1{font-size:clamp(38px,5vw,60px);line-height:1.05;margin:22px 0 22px;}
+  .hero h1 em{font-style:normal;color:var(--sage-deep);}
+  .hero p.lead{font-size:17px;line-height:1.65;color:var(--ink-soft);max-width:460px;margin-bottom:30px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:30px;}
+  .trust-row{display:flex;align-items:center;gap:14px;font-size:13.5px;color:var(--ink-soft);}
+  .avatars{display:flex;}
+  .avatars span{
+    width:30px;height:30px;border-radius:50%;
+    border:2px solid var(--paper);
+    margin-left:-8px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Mono',monospace;font-size:10px;color:var(--white);font-weight:700;
+  }
+  .avatars span:first-child{margin-left:0;}
+
+  .hero-visual{position:relative;}
+  .spine-card{
+    position:relative;
+    border-radius:32px;
+    overflow:hidden;
+    aspect-ratio:3/4;
+    background:var(--ink);
+  }
+  .spine-card .bg-photo{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;z-index:0;
+  }
+  .spine-card .bg-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(34,38,31,0.55) 0%, rgba(34,38,31,0.35) 40%, rgba(34,38,31,0.92) 100%);
+    z-index:1;
+  }
+  .spine-card .tag{
+    position:absolute;top:26px;left:26px;right:26px;
+    width:fit-content;
+    background:var(--white);color:var(--ink);
+    font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.08em;
+    padding:8px 14px;border-radius:100px;text-transform:uppercase;
+    z-index:2;
+  }
+  .spine-svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;}
+  .spine-caption{
+    position:absolute;left:26px;right:26px;bottom:26px;
+    z-index:2;color:var(--white);
+  }
+  .spine-caption .num{
+    font-family:'Space Mono',monospace;color:var(--sage-light);font-size:13px;
+    display:block;margin-bottom:6px;
+  }
+  .spine-caption h3{color:var(--white);font-size:24px;font-weight:400;max-width:300px;line-height:1.2;}
+
+  /* ---------- BENEFITS ---------- */
+  .benefits{padding:30px 0 70px;}
+  .benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .benefit-card{
+    background:var(--white);
+    border-radius:var(--radius);
+    padding:30px 26px;
+    border:1px solid var(--line);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .benefit-card:hover{transform:translateY(-4px);box-shadow:0 18px 34px -22px rgba(34,38,31,0.35);}
+  .benefit-icon{
+    width:46px;height:46px;border-radius:14px;
+    background:var(--paper);
+    display:flex;align-items:center;justify-content:center;margin-bottom:20px;
+  }
+  .benefit-card h3{font-size:20px;font-weight:500;margin-bottom:10px;}
+  .benefit-card p{font-size:14.5px;line-height:1.6;color:var(--ink-soft);margin:0;}
+
+  /* ---------- STUDIO / SCHEDULE DARK BAND ---------- */
+  .studio{
+    background:var(--ink);color:var(--white);
+    padding:80px 0;
+    border-radius:40px;
+    margin:0 32px 80px;
+  }
+  .studio-inner{max-width:1116px;margin:0 auto;padding:0 32px;}
+  .studio-top{
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:44px;align-items:end;
+  }
+  .studio h2{color:var(--white);font-size:34px;font-weight:400;max-width:380px;}
+  .studio-top p{color:#C9CBBF;font-size:15px;line-height:1.65;}
+  .schedule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .schedule-card{
+    background:#2C3125;
+    border-radius:18px;padding:26px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    min-height:190px;
+    border:1px solid rgba(255,255,255,0.06);
+  }
+  .schedule-card .when{
+    font-family:'Space Mono',monospace;font-size:11.5px;color:var(--sage-light);
+    letter-spacing:0.05em;
+  }
+  .schedule-card h4{font-family:'Fraunces',serif;font-weight:500;font-size:19px;color:var(--white);margin:10px 0 16px;}
+  .schedule-card a{
+    font-size:13px;font-weight:600;color:var(--ochre);text-decoration:none;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .studio-photo{
+    width:100%;border-radius:22px;overflow:hidden;margin-bottom:36px;
+    border:1px solid rgba(255,255,255,0.08);
+  }
+  .studio-photo img{width:100%;height:420px;object-fit:cover;display:block;}
+
+  /* ---------- INSTRUCTORS ---------- */
+  .instructors{padding:20px 0 80px;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;gap:30px;
+    margin-bottom:40px;flex-wrap:wrap;
+  }
+  .section-head h2{font-size:34px;font-weight:400;max-width:460px;}
+  .section-head p{font-size:15px;color:var(--ink-soft);max-width:340px;line-height:1.6;}
+  .instructor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .instructor-card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;text-align:left;
+  }
+  .instructor-avatar{
+    width:64px;height:64px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-size:22px;color:var(--white);
+    margin-bottom:20px;
+  }
+  .instructor-card h4{font-size:18px;font-weight:500;margin-bottom:4px;}
+  .instructor-card .role{
+    font-family:'Space Mono',monospace;font-size:11.5px;color:var(--sage-deep);
+    text-transform:uppercase;letter-spacing:0.06em;margin-bottom:14px;display:block;
+  }
+  .instructor-card p{font-size:14px;color:var(--ink-soft);line-height:1.6;margin:0;}
+
+  /* ---------- PLANS ---------- */
+  .plans{padding:20px 0 90px;}
+  .plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .plan-card{
+    border-radius:var(--radius);padding:34px 28px;
+    background:var(--white);border:1px solid var(--line);
+    display:flex;flex-direction:column;
+  }
+  .plan-card.featured{
+    background:var(--sage-deep);color:var(--white);border:none;
+    position:relative;
+  }
+  .plan-card.featured .plan-badge{
+    position:absolute;top:-14px;right:28px;
+    background:var(--ochre);color:var(--white);
+    font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:0.06em;
+    padding:6px 12px;border-radius:100px;text-transform:uppercase;
+  }
+  .plan-card h4{font-size:19px;font-weight:500;margin-bottom:6px;}
+  .plan-card .price{font-family:'Fraunces',serif;font-size:38px;font-weight:500;margin:10px 0 4px;}
+  .plan-card .price span{font-family:'Work Sans',sans-serif;font-size:14px;font-weight:400;opacity:0.7;}
+  .plan-card ul{list-style:none;padding:0;margin:22px 0 26px;flex:1;}
+  .plan-card li{
+    font-size:14px;padding:9px 0;border-top:1px solid rgba(0,0,0,0.08);
+    display:flex;gap:10px;align-items:flex-start;
+  }
+  .plan-card.featured li{border-top:1px solid rgba(255,255,255,0.15);}
+  .plan-card li:first-child{border-top:none;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials{padding:20px 0 90px;position:relative;}
+  .test-head{text-align:center;max-width:560px;margin:0 auto 50px;}
+  .test-head h2{font-size:36px;font-weight:400;margin-bottom:14px;}
+  .test-head p{font-size:15px;color:var(--ink-soft);line-height:1.6;}
+  .test-wrap{position:relative;min-height:360px;}
+  .align-line{position:absolute;inset:0;width:100%;height:100%;z-index:0;}
+  .test-dots{position:relative;z-index:1;height:360px;}
+  .test-dot{
+    position:absolute;width:56px;height:56px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;color:var(--white);font-size:18px;
+    border:3px solid var(--paper);
+    overflow:hidden;
+  }
+  .test-dot img{width:100%;height:100%;object-fit:cover;}
+  .test-quote{
+    position:relative;z-index:2;
+    background:var(--ink);color:var(--white);
+    border-radius:20px;padding:26px 26px 22px;
+    max-width:330px;
+    margin:0 auto;
+  }
+  .test-quote p{font-size:14.5px;line-height:1.65;margin:0 0 18px;color:#E7E5DC;}
+  .test-quote .who{display:flex;flex-direction:column;}
+  .test-quote strong{font-family:'Fraunces',serif;font-weight:500;font-size:15px;}
+  .test-quote span{font-size:12.5px;color:var(--sage-light);}
+
+  /* ---------- FAQ ---------- */
+  .faq{padding:20px 0 90px;}
+  .faq-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:50px;}
+  .faq-item{border-top:1px solid var(--line);padding:20px 0;}
+  .faq-item:last-child{border-bottom:1px solid var(--line);}
+  .faq-q{
+    display:flex;justify-content:space-between;align-items:center;
+    cursor:pointer;font-size:15.5px;font-weight:600;gap:20px;
+  }
+  .faq-q .plus{
+    font-family:'Space Mono',monospace;font-size:18px;color:var(--ochre);
+    transition:transform .2s ease;flex-shrink:0;
+  }
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{
+    max-height:0;overflow:hidden;transition:max-height .25s ease;
+    font-size:14px;color:var(--ink-soft);line-height:1.6;
+  }
+  .faq-item.open .faq-a{max-height:200px;padding-top:14px;}
+
+  /* ---------- CTA BAND ---------- */
+  .cta-band{
+    margin:0 32px 90px;border-radius:36px;
+    background:var(--sage-light);
+    padding:70px 60px;position:relative;overflow:hidden;
+  }
+  .cta-inner{position:relative;z-index:2;max-width:520px;}
+  .cta-band h2{font-size:34px;font-weight:400;margin-bottom:22px;color:var(--ink);}
+  .cta-line{position:absolute;right:-40px;top:-40px;width:420px;opacity:0.5;z-index:1;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:0 0 50px;}
+  .footer-grid{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;
+    padding-bottom:50px;border-bottom:1px solid var(--line);margin-bottom:24px;
+  }
+  .footer-grid h5{
+    font-family:'Space Mono',monospace;font-size:11.5px;text-transform:uppercase;
+    letter-spacing:0.06em;color:var(--ink-soft);margin-bottom:16px;
+  }
+  .footer-grid ul{list-style:none;padding:0;margin:0;}
+  .footer-grid li{margin-bottom:10px;font-size:14px;}
+  .footer-grid a{text-decoration:none;opacity:0.85;}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink-soft);flex-wrap:wrap;gap:10px;}
+  .newsletter{display:flex;gap:8px;margin-top:16px;max-width:300px;}
+  .newsletter input{
+    flex:1;padding:12px 14px;border-radius:100px;border:1px solid var(--line);
+    background:var(--white);font-family:'Work Sans',sans-serif;font-size:13.5px;
+  }
+  .newsletter button{
+    width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--white);
+    border:none;cursor:pointer;flex-shrink:0;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{order:-1;}
+    .benefits-grid,.instructor-grid,.plans-grid,.schedule-grid{grid-template-columns:1fr 1fr;}
+    .studio-top{grid-template-columns:1fr;}
+    .faq-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;row-gap:30px;}
+  }
+  @media (max-width:640px){
+    .nav-links{display:none;}
+    .menu-btn{display:flex;}
+    .nav{padding:16px 20px;}
+    .nav-cta .btn{padding:11px 16px;font-size:13.5px;}
+    .wrap{padding:0 20px;}
+    .hero{padding:36px 0 24px;}
+    .hero h1{font-size:32px;}
+    .hero p.lead{font-size:15.5px;}
+    .hero-ctas .btn{width:100%;}
+    .hero-ctas{flex-direction:column;align-items:stretch;}
+    .spine-card{aspect-ratio:4/5;}
+    .spine-card .tag{font-size:10px;padding:7px 12px;}
+    .spine-caption h3{font-size:20px;max-width:100%;}
+    .benefits-grid,.instructor-grid,.plans-grid,.schedule-grid{grid-template-columns:1fr;}
+    .studio{margin:0 12px 50px;padding:44px 0;border-radius:26px;}
+    .studio h2{font-size:26px;max-width:100%;}
+    .studio-photo img{height:220px;}
+    .section-head h2{font-size:26px;}
+    .cta-band{margin:0 12px 60px;padding:40px 24px;border-radius:26px;}
+    .cta-band h2{font-size:26px;}
+    .cta-line{display:none;}
+    .footer-grid{grid-template-columns:1fr;}
+    .newsletter{max-width:100%;}
+    .section-head{flex-direction:column;align-items:flex-start;}
+    .test-wrap{min-height:auto;}
+    .align-line{display:none;}
+    .test-dots{
+      position:static;height:auto;
+      display:flex;justify-content:center;flex-wrap:wrap;
+      gap:14px;margin-bottom:22px;
+    }
+    .test-dot{
+      position:static !important;left:auto !important;top:auto !important;
+    }
+    .test-quote{margin-top:0 !important;max-width:100%;}
+    .faq-q{font-size:14.5px;}
+  }
+  @media (max-width:380px){
+    .hero h1{font-size:28px;}
+    .logo{font-size:17px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="5" r="2.4" fill="#FBF9F5"/><path d="M12 8v8M12 8c-3 1-4 3-4 6M12 8c3 1 4 3 4 6M8 22l4-3 4 3" stroke="#FBF9F5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      ELO PILATES
+    </div>
+    <nav class="nav-links">
+      <a href="#beneficios">Benefícios</a>
+      <a href="#estudio">Aulas</a>
+      <a href="#professores">Professores</a>
+      <a href="#planos">Planos</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-dark" href="#planos">Agende sua aula</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="#beneficios">Benefícios</a>
+    <a href="#estudio">Aulas</a>
+    <a href="#professores">Professores</a>
+    <a href="#planos">Planos</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a class="btn btn-dark" href="#planos">Agende sua aula</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Método Pilates · Postura & Core</span>
+        <h1>Fortaleça seu <em>centro</em>.<br>Alinhe sua vida.</h1>
+        <p class="lead">Aulas de Pilates em grupo reduzido e sessões individuais, com acompanhamento técnico em cada movimento. Mais postura, mais consciência corporal, menos dor.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-ochre" href="#planos">Marcar aula experimental →</a>
+          <a class="btn btn-ghost" href="#estudio">Ver a grade de horários</a>
+        </div>
+        <div class="trust-row">
+          <div class="avatars">
+            <span style="background:#6B7A5E">MF</span>
+            <span style="background:#C08A34">RS</span>
+            <span style="background:#22261F">LT</span>
+          </div>
+          <span>+380 alunas e alunos já treinam no Elo</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="spine-card">
+          <img class="bg-photo" src="estudio-reformer.png" alt="Estúdio Elo Pilates com reformers e parede verde">
+          <div class="bg-overlay"></div>
+          <span class="tag">Aula ao vivo · Solo & Aparelhos</span>
+          <svg class="spine-svg" viewBox="0 0 420 480" preserveAspectRatio="none">
+            <path d="M330 20 C 260 90, 380 150, 300 220 C 220 290, 340 340, 260 420" stroke="#4E5A44" stroke-width="2" fill="none" opacity="0.55"/>
+            <g fill="#AAB89A">
+              <circle cx="330" cy="20" r="4"/>
+              <circle cx="300" cy="80" r="4"/>
+              <circle cx="330" cy="140" r="4"/>
+              <circle cx="300" cy="200" r="4"/>
+              <circle cx="270" cy="260" r="4"/>
+              <circle cx="300" cy="320" r="4"/>
+              <circle cx="270" cy="380" r="4"/>
+              <circle cx="260" cy="420" r="5" fill="#C08A34"/>
+            </g>
+          </svg>
+          <div class="spine-caption">
+            <span class="num">01 / Consciência postural</span>
+            <h3>Cada exercício trabalha o alinhamento da coluna, vértebra por vértebra.</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="benefits" id="beneficios">
+    <div class="wrap benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M7 8c0-3 2-5 5-5s5 2 5 5M7 16c0 3 2 5 5 5s5-2 5-5" stroke="#6B7A5E" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Postura</h3>
+        <p>Fortalecemos a musculatura profunda que sustenta a coluna, aliviando dores nas costas do dia a dia.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 12c4-8 12-8 16 0-4 8-12 8-16 0z" stroke="#C08A34" stroke-width="1.6"/><circle cx="12" cy="12" r="2.4" stroke="#C08A34" stroke-width="1.6"/></svg>
+        </div>
+        <h3>Flexibilidade</h3>
+        <p>Ganhos progressivos de amplitude de movimento, com exercícios adaptados ao seu ponto de partida.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="6" rx="3" stroke="#22261F" stroke-width="1.6"/><path d="M3 13h2M19 13h2" stroke="#22261F" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Fortalecimento do Core</h3>
+        <p>Estabilidade real, do centro para as extremidades — a base de qualquer movimento com segurança.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDIO / SCHEDULE -->
+  <section class="studio" id="estudio">
+    <div class="studio-inner">
+      <div class="studio-top">
+        <h2>Turmas reduzidas, atenção real a cada aluno.</h2>
+        <p>No máximo 6 pessoas por turma nos aparelhos, para que o professor corrija cada movimento em tempo real. Escolha o horário que cabe na sua rotina.</p>
+      </div>
+      <div class="studio-photo">
+        <img src="estudio-reformer.png" alt="Sala de reformers do Elo Pilates, com parede verde e arcos de madeira">
+      </div>
+      <div class="schedule-grid">
+        <div class="schedule-card">
+          <span class="when">Seg / Qua / Sex · 07h</span>
+          <h4>Pilates Solo — Manhã</h4>
+          <a href="#planos">Reservar vaga →</a>
+        </div>
+        <div class="schedule-card">
+          <span class="when">Ter / Qui · 18h30</span>
+          <h4>Aparelhos — Fim de tarde</h4>
+          <a href="#planos">Reservar vaga →</a>
+        </div>
+        <div class="schedule-card">
+          <span class="when">Sábado · 09h</span>
+          <h4>Pilates Gestante</h4>
+          <a href="#planos">Reservar vaga →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTRUCTORS -->
+  <section class="instructors" id="professores">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Conheça quem vai te acompanhar</h2>
+        <p>Professores formados no Método Pilates clássico e contemporâneo, com especializações complementares.</p>
+      </div>
+      <div class="instructor-grid">
+        <div class="instructor-card">
+          <div class="instructor-avatar" style="background:#6B7A5E">MC</div>
+          <h4>Marina Costa</h4>
+          <span class="role">Fundadora · Pilates Clínico</span>
+          <p>15 anos de estúdio, especialista em reabilitação postural e pós-lesão.</p>
+        </div>
+        <div class="instructor-card">
+          <div class="instructor-avatar" style="background:#C08A34">RA</div>
+          <h4>Rafael Andrade</h4>
+          <span class="role">Pilates Aparelhos</span>
+          <p>Formação em biomecânica, foco em performance e ganho de força.</p>
+        </div>
+        <div class="instructor-card">
+          <div class="instructor-avatar" style="background:#22261F">JS</div>
+          <h4>Juliana Serra</h4>
+          <span class="role">Pilates Gestante & Terceira Idade</span>
+          <p>Atendimento individualizado para fases específicas da vida.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section class="plans" id="planos">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Planos para todo tipo de rotina</h2>
+        <p>Sem fidelidade obrigatória. Cancele ou pause quando precisar.</p>
+      </div>
+      <div class="plans-grid">
+        <div class="plan-card">
+          <h4>Experimental</h4>
+          <div class="price">R$ 49<span>/ aula única</span></div>
+          <ul>
+            <li>1 aula avulsa</li>
+            <li>Avaliação postural inicial</li>
+            <li>Turma reduzida</li>
+          </ul>
+          <a class="btn btn-ghost" href="#duvidas">Quero experimentar</a>
+        </div>
+        <div class="plan-card featured">
+          <span class="plan-badge">Mais escolhido</span>
+          <h4>Essencial</h4>
+          <div class="price">R$ 289<span>/ mês</span></div>
+          <ul>
+            <li>2x por semana</li>
+            <li>Solo ou Aparelhos</li>
+            <li>Acompanhamento de evolução</li>
+            <li>Reposição de aulas</li>
+          </ul>
+          <a class="btn btn-ochre" href="#duvidas">Assinar plano</a>
+        </div>
+        <div class="plan-card">
+          <h4>Performance</h4>
+          <div class="price">R$ 419<span>/ mês</span></div>
+          <ul>
+            <li>3x por semana</li>
+            <li>Solo e Aparelhos combinados</li>
+            <li>Sessão individual mensal</li>
+            <li>Prioridade de horários</li>
+          </ul>
+          <a class="btn btn-ghost" href="#duvidas">Assinar plano</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="wrap">
+      <div class="test-head">
+        <span class="eyebrow">Depoimentos</span>
+        <h2 style="margin-top:14px;">Resultado que aparece na postura — e na rotina</h2>
+        <p>Histórias reais de quem trocou a dor nas costas por consciência corporal no Elo.</p>
+      </div>
+      <div class="test-wrap">
+        <svg class="align-line" viewBox="0 0 1100 360" preserveAspectRatio="none">
+          <path d="M40 40 C 250 40, 200 160, 420 160 C 640 160, 600 280, 850 280 C 950 280, 980 200, 1060 200"
+                stroke="#AAB89A" stroke-width="2" fill="none" stroke-dasharray="1 10" stroke-linecap="round"/>
+        </svg>
+        <div class="test-dots">
+          <div class="test-dot" style="left:16px; top:14px; background:#6B7A5E;">CL</div>
+          <div class="test-dot" style="left:390px; top:134px; background:#C08A34;">PS</div>
+          <div class="test-dot" style="left:920px; top:170px; background:#22261F;">RM</div>
+          <div class="test-quote" style="margin-top:230px;">
+            <p>"Entrei com dor lombar crônica e em três meses já sentia diferença em coisas simples, como ficar em pé no ônibus. A atenção da professora em cada detalhe faz toda a diferença."</p>
+            <div class="who">
+              <strong>Camila Lopes</strong>
+              <span>Aluna há 8 meses</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="duvidas">
+    <div class="wrap faq-grid">
+      <div>
+        <span class="eyebrow">Perguntas frequentes</span>
+        <h2 style="margin-top:14px;font-size:32px;font-weight:400;">Ainda com dúvidas?</h2>
+        <p style="color:var(--ink-soft);font-size:14.5px;line-height:1.6;margin-top:14px;max-width:340px;">Se não encontrar sua resposta aqui, fale com a gente pelo WhatsApp.</p>
+        <a class="btn btn-dark" style="margin-top:22px;" href="#">Falar no WhatsApp →</a>
+      </div>
+      <div>
+        <div class="faq-item open">
+          <div class="faq-q">Preciso ter experiência prévia com Pilates? <span class="plus">+</span></div>
+          <div class="faq-a">Não. As primeiras aulas incluem uma avaliação postural e adaptação de cada exercício ao seu nível.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">O que devo levar para a aula? <span class="plus">+</span></div>
+          <div class="faq-a">Roupas confortáveis, meias antiderrapantes e uma garrafa de água. O restante o estúdio fornece.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Posso pausar meu plano em algum mês? <span class="plus">+</span></div>
+          <div class="faq-a">Sim, todos os planos permitem uma pausa de até 15 dias por mês, mediante aviso prévio.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">O Pilates ajuda em caso de lesão ou pós-cirurgia? <span class="plus">+</span></div>
+          <div class="faq-a">Sim, com liberação médica. Nossa equipe trabalha com Pilates Clínico voltado à reabilitação.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <svg class="cta-line" viewBox="0 0 400 300" fill="none">
+      <path d="M20 260 C 120 260, 100 140, 220 140 C 320 140, 300 40, 390 40" stroke="#22261F" stroke-width="2" opacity="0.3"/>
+    </svg>
+    <div class="cta-inner">
+      <span class="eyebrow" style="color:var(--ink);">Comece hoje</span>
+      <h2 style="margin-top:16px;">Sua primeira aula de Pilates custa R$ 49.</h2>
+      <a class="btn btn-dark" href="#planos">Agendar aula experimental →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:14px;">
+          <span class="logo-mark">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="5" r="2.4" fill="#FBF9F5"/><path d="M12 8v8M12 8c-3 1-4 3-4 6M12 8c3 1 4 3 4 6M8 22l4-3 4 3" stroke="#FBF9F5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          ELO PILATES
+        </div>
+        <p style="font-size:14px;color:var(--ink-soft);max-width:260px;line-height:1.6;">Rua das Acácias, 210 — Jardim Europa, São Paulo</p>
+        <div class="newsletter">
+          <input type="email" placeholder="Seu e-mail" aria-label="E-mail para novidades">
+          <button aria-label="Inscrever">→</button>
+        </div>
+      </div>
+      <div>
+        <h5>Estúdio</h5>
+        <ul>
+          <li><a href="#beneficios">Benefícios</a></li>
+          <li><a href="#professores">Professores</a></li>
+          <li><a href="#estudio">Grade de horários</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Aulas</h5>
+        <ul>
+          <li><a href="#">Pilates Solo</a></li>
+          <li><a href="#">Pilates Aparelhos</a></li>
+          <li><a href="#">Pilates Gestante</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contato</h5>
+        <ul>
+          <li><a href="#">(11) 4567-8899</a></li>
+          <li><a href="#">contato@elopilates.com.br</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Elo Pilates. Todos os direitos reservados.</span>
+      <span>Modelo de landing page — uso demonstrativo</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', ()=>{
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  mobileMenu.querySelectorAll('a').forEach(link=>{
+    link.addEventListener('click', ()=>{
+      mobileMenu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+    });
+  });
+
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    item.querySelector('.faq-q').addEventListener('click',()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+      if(!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
